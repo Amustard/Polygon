@@ -1,0 +1,274 @@
+Float
+Lbl M
+ClrHome
+Disp "RATIO OF X TO Y"
+Disp "TYPE THE LEFT SIDE."
+Disp "EXAMPLE  AX+BY"
+Input Str1
+" "+Str1→Str1
+If not(inString(Str1,"="))
+Then
+Disp "NOW THE RIGHT SIDE."
+Disp "EXAMPLE  CX-DY"
+Input Str2
+Str1+"="+Str2→Str1
+End
+Str1+"="→Str1
+"?"→Str9
+"0"→Str4
+"?"→Str5
+"?"→Str6
+"?"→Str7
+"?"→Str8
+1→S
+1→W
+0→O
+0→V
+0→J
+0→E
+0→Q
+0→P
+0→N
+0→G
+0→H
+0→K
+0→T
+For(I,1,length(Str1))
+sub(Str1,I,1)→Str3
+inString("abcdefghijklmnopqrstuvwxyz",Str3)→R
+If R
+sub("ABCDEFGHIJKLMNOPQRSTUVWXYZ",R,1)→Str3
+If J and (Str3="²" or Str3="^")
+1→E
+0→J
+If Str3="=" or (O=0 and (Str3="+" or Str3="-" or Str3="⁻"))
+Then
+If length(Str9)>1 or V
+Then
+"1"→Str0
+If length(Str9)>1
+sub(Str9,2,length(Str9)-1)→Str0
+If sub(Str0,1,1)="*" and length(Str0)>1
+sub(Str0,2,length(Str0)-1)→Str0
+If sub(Str0,1,1)="/"
+"1"+Str0→Str0
+If sub(Str0,length(Str0),1)="*" and length(Str0)>1
+sub(Str0,1,length(Str0)-1)→Str0
+SW→R
+If V=1
+⁻R→R
+If V=0 and R>0
+Str4+"+"+Str0→Str4
+If V=0 and R<0
+Str4+"-"+Str0→Str4
+If V=0
+K+1→K
+If V=2 and R>0
+Then
+Str5+"+"+Str0→Str5
+P+1→P
+End
+If V=2 and R<0
+Then
+Str6+"+"+Str0→Str6
+N+1→N
+End
+If V=1 and R>0
+Then
+Str7+"+"+Str0→Str7
+G+1→G
+End
+If V=1 and R<0
+Then
+Str8+"+"+Str0→Str8
+H+1→H
+End
+"?"→Str9
+0→V
+1→S
+End
+If Str3="-" or Str3="⁻"
+⁻S→S
+If Str3="="
+Then
+Q+1→Q
+⁻1→W
+1→S
+0→O
+End
+Else
+If Str3="(" or Str3="√("
+O+1→O
+If Str3=")"
+O-1→O
+If Str3="X" or Str3="Y"
+Then
+If V or O>0
+1→E
+1+(Str3="Y")→V
+1→J
+T+1→T
+Else
+If Str3≠" "
+Then
+Str9+Str3→Str9
+T+1→T
+End
+End
+End
+End
+If T=0
+Goto E1
+If Q>2
+Goto E3
+If E
+Goto E2
+0→Z
+If K
+Then
+For(I,1,length(Str4))
+If inString("ABCDEFGHIJKLMNOPQRSTUVWZθ",sub(Str4,I,1))
+1→Z
+End
+If not(Z)
+Then
+If abs(expr(Str4))>1ᴇ⁻9
+1→Z
+End
+End
+If Z
+Goto E4
+If G+H=0
+Goto E5
+If P+N=0
+Goto Z0
+(P=0)+(G=0)→U
+(N=0)+(H=0)→Z
+U>Z or (U=Z and G=0)→F
+For(R,1,2)
+If R=1 and not(F)
+Then
+Str5→Str2
+Str6→Str3
+P→U
+N→Z
+End
+If R=1 and F
+Then
+Str6→Str2
+Str5→Str3
+N→U
+P→Z
+End
+If R=2 and not(F)
+Then
+Str7→Str2
+Str8→Str3
+G→U
+H→Z
+End
+If R=2 and F
+Then
+Str8→Str2
+Str7→Str3
+H→U
+G→Z
+End
+"0"→Str0
+If U
+sub(Str2,3,length(Str2)-2)→Str0
+If U and Z=1
+Str0+"-"+sub(Str3,3,length(Str3)-2)→Str0
+If U and Z>1
+Str0+"-("+sub(Str3,3,length(Str3)-2)+")"→Str0
+If not(U) and Z=1
+"⁻"+sub(Str3,3,length(Str3)-2)→Str0
+If not(U) and Z>1
+"⁻("+sub(Str3,3,length(Str3)-2)+")"→Str0
+If U+Z>1 or (R=2 and not(U)) or inString(Str0,"/")
+"("+Str0+")"→Str0
+If R=1
+Str0→Str9
+If R=2
+Str0→Str4
+End
+0→Z
+Str9+Str4→Str0
+For(I,1,length(Str0))
+If inString("ABCDEFGHIJKLMNOPQRSTUVWZθ",sub(Str0,I,1))
+1→Z
+End
+0→F
+If not(Z)
+Then
+expr(Str9)→U
+expr(Str4)→R
+1→F
+If abs(R)<1ᴇ⁻9
+2→F
+End
+If F=2
+Goto E5
+If F=1
+Then
+U/R→V
+For(I,1,1000)
+If abs(IV-round(IV,0))<1ᴇ⁻6
+Then
+round(IV,0)→U
+I→R
+1000→I
+End
+End
+toString(U)→Str9
+toString(R)→Str4
+End
+ClrHome
+Disp "PUT X TERMS ON ONE SIDE"
+Disp "AND Y TERMS ON THE OTHER"
+Disp Str4+"X="+Str9+"Y"
+Disp "DIVIDE BOTH SIDES"
+Disp "X/Y = "+Str9+"/"+Str4
+Disp "X TO Y IS"
+Disp Str9+" TO "+Str4
+If F=1
+Disp "X/Y = "+toString(V)
+Goto A
+Lbl Z0
+ClrHome
+Disp "THERE ARE NO Y TERMS,"
+Disp "SO X=0 AND X/Y=0."
+Goto A
+Lbl E1
+ClrHome
+Disp "NOTHING WAS TYPED."
+Goto A
+Lbl E2
+ClrHome
+Disp "EACH TERM NEEDS ONE X"
+Disp "OR ONE Y. NO XY, NO X²,"
+Disp "NO X INSIDE ( ). MULTIPLY"
+Disp "THOSE OUT FIRST."
+Goto A
+Lbl E3
+ClrHome
+Disp "TOO MANY = SIGNS."
+Goto A
+Lbl E4
+ClrHome
+Disp "A TERM HAS NO X OR Y,"
+Disp "SO X/Y IS NOT FIXED."
+Goto A
+Lbl E5
+ClrHome
+Disp "THE X TERMS CANCEL OUT,"
+Disp "SO THERE IS NO RATIO."
+Lbl A
+Output(9,1,"ENTER = SOLVE ANOTHER")
+Output(10,1,"CLEAR = QUIT")
+Repeat K=105 or K=45
+getKey→K
+End
+If K=105
+Goto M
+ClrHome

@@ -192,3 +192,38 @@ Larger angle = 360° − smaller angle.
 
 Install: send `CLOCKANG.8xp` with TI Connect CE (needs OS 5.2+, same as
 QUADSOLV). Rebuild with `python3 make_quadsolv.py CLOCKANG.txt CLOCKANG.8xp`.
+
+---
+
+# XYRATIO — Ratio of x to y for the TI-84 Plus CE
+
+For problems like *"If ax + by = cx − dy, find the ratio of x to y."*
+Like QUADSOLV, it asks for the **left side**, then the **right side**, so no `=` key needed.
+
+Left `AX+BY`, right `CX-DY` gives
+
+```
+PUT X TERMS ON ONE SIDE
+AND Y TERMS ON THE OTHER
+(C-A)X=(B+D)Y
+DIVIDE BOTH SIDES
+X/Y = (B+D)/(C-A)
+X TO Y IS
+(B+D) TO (C-A)
+```
+
+With numbers it simplifies: left `2X+3Y`, right `5X-4Y` → `X TO Y IS 7 TO 3`
+(and `X/Y = 2.333333333`). Fractions work too: `X/2` and `Y/3` → 2 to 3.
+
+* Letters are typed with `ALPHA` (A is `ALPHA` `MATH`, B is `ALPHA` `APPS`, …);
+  X can be the `X,T,θ,n` key. Coefficients like `(A+B)X` or `2AX` are fine.
+* Each term needs one X or one Y. It tells you if a term has both (`XY`),
+  an `X²`, an X inside parentheses (multiply those out first), a term with
+  no X or Y (then x/y isn't a fixed number), or if the X terms cancel.
+* **How it works:** it splits each side into terms, moves the x terms to one
+  side and the y terms to the other (flipping signs as it moves them), then
+  divides: from (C−A)·x = (B+D)·y you get x/y = (B+D)/(C−A).
+* ENTER solves another, CLEAR quits.
+
+Install: send `XYRATIO.8xp` with TI Connect CE (OS 5.2+).
+Rebuild with `python3 make_quadsolv.py XYRATIO.txt XYRATIO.8xp`.
