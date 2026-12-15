@@ -150,7 +150,7 @@ line of `QUADSOLV.txt`. Same key tips as the table above, plus:
 | `ᴇ` | `2nd` `,` (EE) |
 | `𝑖` | `2nd` `.` |
 | `{` `}` | `2nd` `(` / `2nd` `)` |
-| `x` (lowercase, line 19 only) | `ALPHA` `ALPHA` `X` (or skip lines 19–20) |
+| lines 19–20 (`If Str3="x"`…) | optional: skip them when typing it in by hand |
 
 Note: the program sets the calculator to Func and Float mode (the normal settings).
 
