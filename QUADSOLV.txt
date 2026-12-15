@@ -1,0 +1,395 @@
+Func
+Float
+Lbl M
+ClrHome
+Menu("QUADRATIC SOLVER","TYPE THE EQUATION",1,"ENTER A, B, C",2,"HOW TO USE",H,"QUIT",Q)
+Lbl 1
+ClrHome
+Disp "TYPE YOUR EQUATION"
+Disp "AFTER THE ? BELOW."
+Disp "X IS THE X,T,θ,n KEY"
+Disp "= IS 2ND MATH THEN 1"
+Disp "EXAMPLE  X²=8X+48",""
+Input Str1
+""→Str2
+0→E
+0→O
+For(I,1,length(Str1))
+sub(Str1,I,1)→Str3
+If Str3="x"
+"X"→Str3
+"("→Str4
+If length(Str2)
+sub(Str2,length(Str2),1)→Str4
+If Str3="-" and inString("(=+-*/^",Str4)
+"⁻"→Str3
+If Str3="+" and inString("(=+-*/^",Str4)
+" "→Str3
+If Str3="(" or Str3="√("
+O+1→O
+If Str3=")" and O=0
+" "→Str3
+If Str3=")"
+O-1→O
+If Str3="="
+Then
+While O>0
+Str2+")"→Str2
+O-1→O
+End
+0→O
+End
+If inString("ABCDEFGHIJKLMNOPQRSTUVWZθ",Str3)
+1→E
+If Str3≠" "
+Str2+Str3→Str2
+End
+While O>0
+Str2+")"→Str2
+O-1→O
+End
+If length(Str2)=0
+Goto E1
+If E
+Goto E2
+If length(Str2)≥3
+Then
+If sub(Str2,1,2)="Y="
+sub(Str2,3,length(Str2)-2)→Str2
+End
+If inString(Str2,"Y")
+Goto E2
+inString(Str2,"=")→P
+length(Str2)→N
+0→Q
+If P and P<N
+inString(Str2,"=",P+1)→Q
+If Q
+Goto E3
+If P
+Then
+"0"→Str3
+"0"→Str4
+If P>1
+sub(Str2,1,P-1)→Str3
+If P<N
+sub(Str2,P+1,N-P)→Str4
+"("+Str3+")-("+Str4+")"→Str2
+End
+1→X
+expr(Str2)→F
+⁻1→X
+expr(Str2)→G
+2→X
+expr(Str2)→H
+(F-G)/2→B
+(F+G)/2→K
+(H-2B-K)/3→A
+K-A→C
+0→E
+3→X
+expr(Str2)→F
+If abs(F-(AX²+BX+C))>1ᴇ⁻6max(1,abs(F))
+1→E
+⁻3.7→X
+expr(Str2)→F
+If abs(F-(AX²+BX+C))>1ᴇ⁻6max(1,abs(F))
+1→E
+If E
+Goto E4
+Goto S
+Lbl 2
+ClrHome
+Disp "MOVE EVERYTHING TO ONE"
+Disp "SIDE SO IT LOOKS LIKE"
+Disp "AX²+BX+C=0",""
+Input "A=",A
+Input "B=",B
+Input "C=",C
+Lbl S
+If abs(A-round(A,0))<1ᴇ⁻9
+round(A,0)→A
+If abs(B-round(B,0))<1ᴇ⁻9
+round(B,0)→B
+If abs(C-round(C,0))<1ᴇ⁻9
+round(C,0)→C
+If A=0
+Goto L
+B²-4AC→D
+If abs(D)<1ᴇ⁻10max(1,B²)
+0→D
+If D≥0
+Then
+1-2(B<0)→S
+⁻(B+S√(D))/2→Q
+0→R
+0→T
+If Q≠0
+Then
+Q/A→R
+C/Q→T
+End
+min(R,T)→U
+max(R,T)→T
+U→R
+Else
+⁻B/(2A)→R
+√(⁻D)/abs(2A)→T
+End
+If abs(R-round(R,0))<1ᴇ⁻9
+round(R,0)→R
+If abs(T-round(T,0))<1ᴇ⁻9
+round(T,0)→T
+""→Str5
+If A=1
+"X²"→Str5
+If A=⁻1
+"⁻X²"→Str5
+If abs(A)≠1
+toString(A)+"X²"→Str5
+If B>0
+Str5+"+"→Str5
+If B<0
+Str5+"-"→Str5
+If abs(B)=1
+Str5+"X"→Str5
+If B≠0 and abs(B)≠1
+Str5+toString(abs(B))+"X"→Str5
+If C>0
+Str5+"+"+toString(C)→Str5
+If C<0
+Str5+"-"+toString(abs(C))→Str5
+Str5+"=0"→Str5
+""→Str6
+""→Str8
+A→U
+B→V
+C→W
+0→N
+While N<6 and max(abs(fPart({U,V,W})))
+10U→U
+10V→V
+10W→W
+N+1→N
+End
+V²-4UW→Z
+If max(abs(fPart({U,V,W}))) or abs(Z)>1ᴇ7 or max(abs({U,V,W}))>1ᴇ6
+Goto P
+abs(Z)→M
+1→K
+2→P
+While P²≤M
+If fPart(M/P²)
+Then
+P+1+(P>2)→P
+Else
+M/P²→M
+KP→K
+End
+End
+If Z=0
+Then
+0→K
+1→M
+End
+If M=1 and Z≥0
+Then
+(U>0)-(U<0)→S
+"X="→Str6
+For(J,⁻S,S,2S)
+⁻V+JK→N
+2U→Q
+"0"→Str7
+If N≠0
+Then
+gcd(abs(N),abs(Q))→G
+N/G→N
+Q/G→Q
+If Q<0
+Then
+⁻N→N
+⁻Q→Q
+End
+toString(N)→Str7
+If Q≠1
+Str7+"/"+toString(Q)→Str7
+End
+Str6+Str7→Str6
+If J=⁻S and Z>0
+Str6+" OR X="→Str6
+If Z=0
+S→J
+End
+Else
+If V=0
+gcd(K,abs(2U))→G
+If V≠0
+gcd(gcd(abs(V),K),abs(2U))→G
+⁻V/G→N
+K/G→K
+2U/G→Q
+If Q<0
+Then
+⁻N→N
+⁻Q→Q
+End
+""→Str7
+If K≠1
+toString(K)→Str7
+If M≠1
+Str7+"√("+toString(M)+")"→Str7
+If Z<0
+Str7+"𝑖"→Str7
+If N=0
+Then
+Str7→Str6
+"⁻"+Str7→Str8
+Else
+toString(N)+"+"+Str7→Str6
+toString(N)+"-"+Str7→Str8
+If Q≠1
+Then
+"("+Str6+")"→Str6
+"("+Str8+")"→Str8
+End
+End
+If Q≠1
+Then
+Str6+"/"+toString(Q)→Str6
+Str8+"/"+toString(Q)→Str8
+End
+"X="+Str6→Str6
+"X="+Str8→Str8
+End
+Lbl P
+ClrHome
+Disp Str5
+Disp "A="+toString(A)+"  B="+toString(B)+"  C="+toString(C)
+Disp "B²-4AC="+toString(D)
+If D>0
+Disp "SO 2 REAL SOLUTIONS"
+If D=0
+Disp "SO 1 REAL SOLUTION"
+If D<0
+Disp "NO REAL, 2 IMAGINARY"
+If D>0
+Then
+Disp "X="+toString(R)
+Disp "X="+toString(T)
+End
+If D=0
+Disp "X="+toString(R)+"  (DOUBLE ROOT)"
+If D<0
+Then
+If R=0
+Then
+Disp "X="+toString(T)+"𝑖"
+Disp "X=⁻"+toString(T)+"𝑖"
+Else
+Disp "X="+toString(R)+"+"+toString(T)+"𝑖"
+Disp "X="+toString(R)+"-"+toString(T)+"𝑖"
+End
+End
+If length(Str6) and (fPart(R) or fPart(T))
+Then
+Disp "EXACT ANSWER"
+If D>0 and length(Str8)
+Disp Str8
+Disp Str6
+If D<0
+Disp Str8
+End
+Pause
+Lbl N
+Menu("WHAT NEXT?","SHOW THE STEPS",W,"SOLVE ANOTHER",M,"QUIT",Q)
+Lbl W
+ClrHome
+Disp "QUADRATIC FORMULA"
+Disp "X=(⁻B+/-√(B²-4AC))/(2A)"
+Disp "A="+toString(A)+"  B="+toString(B)+"  C="+toString(C)
+Disp "B²-4AC="+toString(D)
+If D≥0
+Then
+Disp "√("+toString(D)+")="+toString(√(D))
+Disp "X=("+toString(⁻B)+"+/-"+toString(√(D))+")/"+toString(2A)
+Disp "X="+toString(⁻B+√(D))+"/"+toString(2A)+"="+toString((⁻B+√(D))/(2A))
+Disp "X="+toString(⁻B-√(D))+"/"+toString(2A)+"="+toString((⁻B-√(D))/(2A))
+Else
+Disp "√("+toString(D)+")="+toString(√(⁻D))+"𝑖"
+Disp "√( OF A NEGATIVE NUMBER"
+Disp "SO NO REAL ANSWERS."
+Disp "REAL PART="+toString(⁻B/(2A))
+Disp "IMAG PART=+/-"+toString(√(⁻D)/abs(2A))+"𝑖"
+End
+Pause
+Goto N
+Lbl L
+ClrHome
+Disp "A=0, SO THERE IS NO X²."
+Disp "NOT A QUADRATIC.",""
+If B≠0
+Then
+Disp "IT IS LINEAR, SO X="
+Disp toString(⁻C/B)
+End
+If B=0 and C=0
+Disp "EVERY X WORKS.","(ALL REAL NUMBERS)"
+If B=0 and C≠0
+Disp "NO X WORKS.","(NO SOLUTION)"
+Pause
+Goto M
+Lbl E1
+ClrHome
+Disp "NOTHING WAS TYPED.","TRY AGAIN."
+Pause
+Goto M
+Lbl E2
+ClrHome
+Disp "ONLY USE THE LETTER X.","USE THE X,T,θ,n KEY.","TRY AGAIN."
+Pause
+Goto M
+Lbl E3
+ClrHome
+Disp "TOO MANY = SIGNS.","USE JUST ONE =.","TRY AGAIN."
+Pause
+Goto M
+Lbl E4
+ClrHome
+Disp "NOT A QUADRATIC.","THE BIGGEST POWER OF X","MUST BE 2 OR LESS.","IF X IS ON THE BOTTOM","OF A FRACTION, MULTIPLY","IT OUT FIRST."
+Pause
+Goto M
+Lbl H
+ClrHome
+Disp "HOW TO USE (1 OF 3)"
+Disp "PICK TYPE THE EQUATION"
+Disp "AND TYPE IT ANY WAY"
+Disp "  X²=8X+48"
+Disp "  2X²+3X=5"
+Disp "  (X-3)(X+2)=0"
+Disp "  X²-9   (MEANS =0)"
+Disp "SPACES ARE OK."
+Pause
+ClrHome
+Disp "KEYS (2 OF 3)"
+Disp "X   X,T,θ,n KEY"
+Disp "²   x² KEY (OR ^2)"
+Disp "=   2ND MATH THEN 1"
+Disp "IF YOU SEE ERR SYNTAX"
+Disp "PICK QUIT, CHECK FOR A"
+Disp "TYPO, AND RUN IT AGAIN."
+Disp "OR USE ENTER A, B, C."
+Pause
+ClrHome
+Disp "ANSWERS (3 OF 3)"
+Disp "X VALUES MAKE BOTH SIDES"
+Disp "EQUAL. B²-4AC TELLS HOW"
+Disp "MANY REAL ANSWERS"
+Disp "  MORE THAN 0   2"
+Disp "  EQUAL TO 0    1"
+Disp "  LESS THAN 0   0"
+Disp "(LESS THAN 0 GIVES 2"
+Disp "IMAGINARY ANSWERS.)"
+Pause
+Goto M
+Lbl Q
+ClrHome

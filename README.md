@@ -48,3 +48,111 @@ line of `POLYGON.txt`. Commands come from menus, not by spelling them out:
 Note: the program switches the calculator to Degree mode.
 
 `make_8xp.py` rebuilds `POLYGON.8xp` from `POLYGON.txt`.
+
+---
+
+# QUADSOLV — Quadratic Equation Solver for the TI-84 Plus CE
+
+Type an equation the way it's written on your worksheet, e.g. `X²=8X+48`, and
+it gives you the values of x. Requires a **TI-84 Plus CE** with OS 5.2 or newer
+(check with `2nd` `+` → About; update free with TI Connect CE).
+
+**Example:** `X²=8X+48` shows
+
+```
+X²-8X-48=0
+A=1  B=⁻8  C=⁻48
+B²-4AC=256
+SO 2 REAL SOLUTIONS
+X=⁻4
+X=12
+```
+
+When an answer isn't a whole number it also shows the **exact answer**
+(fraction or square root), e.g. `3X²-8X+2=0` → `X=(4-√(10))/3`,
+`X=(4+√(10))/3`. From the menu after the answer, **SHOW THE STEPS** plugs your
+numbers into the quadratic formula step by step.
+
+## Using it
+
+`PRGM` → `QUADSOLV` → `ENTER` `ENTER`, then pick:
+
+* **TYPE THE EQUATION**: type it after the `?`. Keys: **X** = `X,T,θ,n`,
+  **²** = `x²` (or `^` `2`), **=** = `2nd` `MATH` then `1`.
+* **ENTER A, B, C**: if you already have it as `ax² + bx + c = 0`.
+* **HOW TO USE**: the same tips, on the calculator.
+
+It's forgiving about how you type:
+
+| You type | Works because |
+|---|---|
+| `X²=8X+48`, `8X+48=X²`, `0=X²-8X-48` | x terms can be on either side |
+| `X²-8X-48` or `Y=X²-8X-48` | no `=` (or `Y=`) means "= 0" |
+| `(X-3)(X+2)=0`, `X(X+4)=12`, `-(X-5)²+4=0` | anything the calculator can multiply out |
+| `.5X²-3X+2.5=0`, `X²/2-X-4=0` | decimals and fractions |
+| spaces, `-` instead of `(-)`, a leading `+` | cleaned up automatically |
+| a missing or extra `)` | balanced automatically |
+
+It also catches mistakes with a message instead of crashing: nothing typed, a letter other
+than X, two `=` signs, or something that isn't a quadratic (like `X³=8`).
+If `x²` cancels out (`2X+3=7`) it solves the linear equation instead, and it
+also handles "no solution" and "every x works".
+
+The one thing it can't catch is a real typo the calculator can't read (like
+`X²=8X+` with nothing after the `+`). You'll get `ERR:SYNTAX`; choose
+**Quit** (not Goto) and run it again.
+
+## How it works
+
+1. It moves everything to one side: `X²=8X+48` becomes `(X²)-(8X+48)`, which
+   must equal 0.
+2. It lets the calculator work that out at x = 1, −1 and 2. A quadratic
+   `ax²+bx+c` is completely pinned down by three points, so from those three
+   numbers it gets a, b and c (here 1, −8, −48). It checks two more points to
+   make sure it really is a quadratic.
+3. It uses the quadratic formula `x = (−b ± √(b²−4ac)) / (2a)`.
+
+## How quadratics work (the short version)
+
+A quadratic equation has an x² term, and you can always rearrange it into
+**standard form** `ax² + bx + c = 0`. Solving means finding the x values that
+make it true. Its graph is a U-shaped parabola, and the solutions are where it
+crosses the x-axis.
+
+* **The discriminant** `b² − 4ac` (the part under the square root) tells you
+  how many real answers there are: positive → 2, zero → 1 (a "double root"),
+  negative → none (you'd need the square root of a negative, so the answers
+  are imaginary numbers with *i*).
+* **Worked example** `x² = 8x + 48`:
+  move everything left → `x² − 8x − 48 = 0`, so a = 1, b = −8, c = −48.
+  Discriminant: (−8)² − 4(1)(−48) = 64 + 192 = 256, and √256 = 16.
+  x = (8 ± 16) / 2 → x = 24/2 = **12** or x = −8/2 = **−4**.
+* **Check:** 12² = 144 and 8·12 + 48 = 144 ✓.  (−4)² = 16 and 8(−4) + 48 = 16 ✓.
+* **Factoring** gives the same answers when it works: `(x − 12)(x + 4) = 0`,
+  so x − 12 = 0 or x + 4 = 0. The formula always works, even when factoring doesn't.
+
+## Installing
+
+**Option A (send the file):** load `QUADSOLV.8xp` with TI Connect CE.
+
+**Option B (type it in):** `PRGM` → `NEW` → name it `QUADSOLV`, then type each
+line of `QUADSOLV.txt`. Same key tips as the table above, plus:
+
+| Command | Keys |
+|---|---|
+| `Func`, `Float` | `MODE` |
+| `While`, `Else`, `Menu(` | `PRGM` → CTL |
+| `Input`, `Disp`, `ClrHome` | `PRGM` → I/O |
+| `sub(`, `inString(`, `length(`, `expr(`, `toString(` | `2nd` `0` (CATALOG) |
+| `Str1`…`Str8` | `VARS` → 7:String |
+| `gcd(`, `min(`, `max(` | `MATH` → NUM |
+| `≠` | `2nd` `MATH` (TEST) |
+| `ᴇ` | `2nd` `,` (EE) |
+| `𝑖` | `2nd` `.` |
+| `{` `}` | `2nd` `(` / `2nd` `)` |
+| `x` (lowercase, line 19 only) | `ALPHA` `ALPHA` `X` (or skip lines 19–20) |
+
+Note: the program sets the calculator to Func and Float mode (the normal settings).
+
+`make_quadsolv.py` rebuilds `QUADSOLV.8xp` from `QUADSOLV.txt`
+(`pip install tivars` first).
