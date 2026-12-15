@@ -1,9 +1,12 @@
-"""Tokenize QUADSOLV.txt into a TI-84 Plus CE program file (QUADSOLV.8xp).
+"""Tokenize a TI-BASIC text file into a TI-84 Plus CE program file (.8xp).
 
 Needs the tivars package (TI-Toolkit's official token tables):
     pip install tivars
 Usage: python3 make_quadsolv.py [QUADSOLV.txt] [QUADSOLV.8xp]
+       python3 make_quadsolv.py CLOCKANG.txt CLOCKANG.8xp
+The program name on the calculator is the output file's name.
 """
+import os
 import sys
 
 from tivars.models import TI_84PCE
@@ -46,7 +49,7 @@ def main():
     # P, a, u, s, e, which the calculator can't run.
     lines = [l + " " if l in ("Pause", "Disp", "Input") else l
              for l in text.split("\n")]
-    prog = TIProgram(name="QUADSOLV")
+    prog = TIProgram(name=os.path.splitext(os.path.basename(dst))[0].upper()[:8])
     prog.load_string("\n".join(lines), model=TI_84PCE)
     check_no_spelled_words(prog, lines)
     # Round-trip check: decoding the tokens must give back the source exactly.

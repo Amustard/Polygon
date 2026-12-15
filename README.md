@@ -160,3 +160,35 @@ Note: the program sets the calculator to Func and Float mode (the normal setting
 
 `make_quadsolv.py` rebuilds `QUADSOLV.8xp` from `QUADSOLV.txt`
 (`pip install tivars` first).
+
+---
+
+# CLOCKANG — Clock Angle Solver for the TI-84 Plus CE
+
+Enter a time; get the angle of each hand and the angles between them.
+
+```
+CLOCK ANGLES
+TIME          7 HR 24 MIN
+
+HOUR HAND     222°
+MINUTE HAND   144°
+SMALLER ANGLE 78°
+LARGER ANGLE  282°
+
+ENTER = SOLVE ANOTHER
+CLEAR = QUIT
+```
+
+* **Hour** must be a whole number 1–12 and **minutes** a whole number 0–59;
+  anything else is asked again.
+* Half-degree answers show as decimals (9:45 → smaller angle 22.5°).
+* Press **ENTER** to solve another time, **CLEAR** to quit.
+
+**How it works** (angles measured clockwise from 12):
+hour hand = 30H + 0.5M (12 counts as 0), minute hand = 6M,
+gap = |30H − 5.5M|; if that's over 180°, the smaller angle is 360° minus it.
+Larger angle = 360° − smaller angle.
+
+Install: send `CLOCKANG.8xp` with TI Connect CE (needs OS 5.2+, same as
+QUADSOLV). Rebuild with `python3 make_quadsolv.py CLOCKANG.txt CLOCKANG.8xp`.

@@ -1,0 +1,41 @@
+Float
+Lbl M
+ClrHome
+Disp "CLOCK ANGLE SOLVER"
+Repeat H≥1 and H≤12 and not(fPart(H))
+Input "HOUR 1-12? ",H
+If H<1 or H>12 or fPart(H)
+Disp "ENTER 1 TO 12"
+End
+Repeat M≥0 and M≤59 and not(fPart(M))
+Input "MINUTES 0-59? ",M
+If M<0 or M>59 or fPart(M)
+Disp "ENTER 0 TO 59"
+End
+H-12(H=12)→G
+30G+.5M→P
+6M→Q
+abs(30G-5.5M)→S
+If S>180
+360-S→S
+360-S→L
+ClrHome
+Output(1,1,"CLOCK ANGLES")
+Output(2,1,"TIME")
+Output(2,15,toString(H)+" HR "+toString(M)+" MIN")
+Output(4,1,"HOUR HAND")
+Output(4,15,toString(P)+"°")
+Output(5,1,"MINUTE HAND")
+Output(5,15,toString(Q)+"°")
+Output(6,1,"SMALLER ANGLE")
+Output(6,15,toString(S)+"°")
+Output(7,1,"LARGER ANGLE")
+Output(7,15,toString(L)+"°")
+Output(9,1,"ENTER = SOLVE ANOTHER")
+Output(10,1,"CLEAR = QUIT")
+Repeat K=105 or K=45
+getKey→K
+End
+If K=105
+Goto M
+ClrHome
