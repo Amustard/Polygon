@@ -53,7 +53,7 @@ Note: the program switches the calculator to Degree mode.
 
 # QUADSOLV — Quadratic Equation Solver for the TI-84 Plus CE
 
-Type an equation the way it's written on your worksheet, e.g. `X²=8X+48`, and
+Type the two sides of an equation like `X²=8X+48` (no `=` key needed) and
 it gives you the values of x. Requires a **TI-84 Plus CE** with OS 5.2 or newer
 (check with `2nd` `+` → About; update free with TI Connect CE).
 
@@ -77,8 +77,12 @@ numbers into the quadratic formula step by step.
 
 `PRGM` → `QUADSOLV` → `ENTER` `ENTER`, then pick:
 
-* **TYPE THE EQUATION**: type it after the `?`. Keys: **X** = `X,T,θ,n`,
-  **²** = `x²` (or `^` `2`), **=** = `2nd` `MATH` then `1`.
+* **TYPE THE EQUATION**: it asks for the **left side**, then the **right
+  side**, so you never need the `=` key. For `X²=8X+48`, type `X²` `ENTER`,
+  then `8X+48` `ENTER`. If the right side is 0, type `0`.
+  Keys: **X** = `X,T,θ,n`, **²** = `x²` (or `^` `2`). (If you'd rather type
+  the whole equation with `=` on the first line, that works too: `=` is
+  `2nd` `MATH` then `1`, and it skips the second question.)
 * **ENTER A, B, C**: if you already have it as `ax² + bx + c = 0`.
 * **HOW TO USE**: the same tips, on the calculator.
 
@@ -86,8 +90,8 @@ It's forgiving about how you type:
 
 | You type | Works because |
 |---|---|
-| `X²=8X+48`, `8X+48=X²`, `0=X²-8X-48` | x terms can be on either side |
-| `X²-8X-48` or `Y=X²-8X-48` | no `=` (or `Y=`) means "= 0" |
+| left `X²`, right `8X+48` (or left `8X+48`, right `X²`) | x terms can be on either side |
+| left `X²-8X-48`, right `0` (or left `Y`, right `X²-8X-48`) | `Y` alone is treated as 0, for the x-intercepts |
 | `(X-3)(X+2)=0`, `X(X+4)=12`, `-(X-5)²+4=0` | anything the calculator can multiply out |
 | `.5X²-3X+2.5=0`, `X²/2-X-4=0` | decimals and fractions |
 | spaces, `-` instead of `(-)`, a leading `+` | cleaned up automatically |
@@ -99,13 +103,13 @@ If `x²` cancels out (`2X+3=7`) it solves the linear equation instead, and it
 also handles "no solution" and "every x works".
 
 The one thing it can't catch is a real typo the calculator can't read (like
-`X²=8X+` with nothing after the `+`). You'll get `ERR:SYNTAX`; choose
+a left side of `X²+` with nothing after the `+`). You'll get `ERR:SYNTAX`; choose
 **Quit** (not Goto) and run it again.
 
 ## How it works
 
-1. It moves everything to one side: `X²=8X+48` becomes `(X²)-(8X+48)`, which
-   must equal 0.
+1. It moves everything to one side: left `X²` and right `8X+48` become
+   `(X²)-(8X+48)`, which must equal 0.
 2. It lets the calculator work that out at x = 1, −1 and 2. A quadratic
    `ax²+bx+c` is completely pinned down by three points, so from those three
    numbers it gets a, b and c (here 1, −8, −48). It checks two more points to

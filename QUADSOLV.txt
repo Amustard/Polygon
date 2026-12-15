@@ -5,25 +5,34 @@ ClrHome
 Menu("QUADRATIC SOLVER","TYPE THE EQUATION",1,"ENTER A, B, C",2,"HOW TO USE",H,"QUIT",Q)
 Lbl 1
 ClrHome
-Disp "TYPE YOUR EQUATION"
-Disp "AFTER THE ? BELOW."
+Disp "TYPE THE LEFT SIDE."
 Disp "X IS THE X,T,θ,n KEY"
-Disp "= IS 2ND MATH THEN 1"
-Disp "EXAMPLE  X²=8X+48",""
+Disp "EXAMPLE  X²"
 Input Str1
-""→Str2
+" "+Str1→Str1
+If not(inString(Str1,"="))
+Then
+Disp "NOW THE RIGHT SIDE."
+Disp "EXAMPLE  8X+48"
+Input Str0
+Str1+"= "+Str0→Str1
+End
+"("→Str2
 0→E
 0→O
+0→L
+0→Q
+0→T
 For(I,1,length(Str1))
 sub(Str1,I,1)→Str3
 If Str3="x"
 "X"→Str3
-"("→Str4
-If length(Str2)
+If Str3="Y" and L=0 and Q=0
+"0"→Str3
 sub(Str2,length(Str2),1)→Str4
-If Str3="-" and inString("(=+-*/^",Str4)
+If Str3="-" and inString("(+-*/^",Str4)
 "⁻"→Str3
-If Str3="+" and inString("(=+-*/^",Str4)
+If Str3="+" and inString("(+-*/^",Str4)
 " "→Str3
 If Str3="(" or Str3="√("
 O+1→O
@@ -31,51 +40,43 @@ If Str3=")" and O=0
 " "→Str3
 If Str3=")"
 O-1→O
+If inString("ABCDEFGHIJKLMNOPQRSTUVWYZθ",Str3)
+1→E
 If Str3="="
 Then
+If L=0
+Str2+"0"→Str2
 While O>0
 Str2+")"→Str2
 O-1→O
 End
-0→O
+Str2+")-("→Str2
+Q+1→Q
+0→L
+" "→Str3
 End
-If inString("ABCDEFGHIJKLMNOPQRSTUVWZθ",Str3)
-1→E
 If Str3≠" "
+Then
 Str2+Str3→Str2
+L+1→L
+T+1→T
 End
+End
+If L=0
+Str2+"0"→Str2
 While O>0
 Str2+")"→Str2
 O-1→O
 End
-If length(Str2)=0
+If Q=0
+Str2+")-(0"→Str2
+Str2+")"→Str2
+If T=0
 Goto E1
 If E
 Goto E2
-If length(Str2)≥3
-Then
-If sub(Str2,1,2)="Y="
-sub(Str2,3,length(Str2)-2)→Str2
-End
-If inString(Str2,"Y")
-Goto E2
-inString(Str2,"=")→P
-length(Str2)→N
-0→Q
-If P and P<N
-inString(Str2,"=",P+1)→Q
-If Q
+If Q>1
 Goto E3
-If P
-Then
-"0"→Str3
-"0"→Str4
-If P>1
-sub(Str2,1,P-1)→Str3
-If P<N
-sub(Str2,P+1,N-P)→Str4
-"("+Str3+")-("+Str4+")"→Str2
-End
 1→X
 expr(Str2)→F
 ⁻1→X
@@ -102,7 +103,7 @@ Lbl 2
 ClrHome
 Disp "MOVE EVERYTHING TO ONE"
 Disp "SIDE SO IT LOOKS LIKE"
-Disp "AX²+BX+C=0",""
+Disp "AX²+BX+C=0"," "
 Input "A=",A
 Input "B=",B
 Input "C=",C
@@ -140,8 +141,6 @@ If abs(R-round(R,0))<1ᴇ⁻9
 round(R,0)→R
 If abs(T-round(T,0))<1ᴇ⁻9
 round(T,0)→T
-""→Str5
-If A=1
 "X²"→Str5
 If A=⁻1
 "⁻X²"→Str5
@@ -160,8 +159,7 @@ Str5+"+"+toString(C)→Str5
 If C<0
 Str5+"-"+toString(abs(C))→Str5
 Str5+"=0"→Str5
-""→Str6
-""→Str8
+0→H
 A→U
 B→V
 C→W
@@ -195,6 +193,7 @@ End
 If M=1 and Z≥0
 Then
 (U>0)-(U<0)→S
+1→H
 "X="→Str6
 For(J,⁻S,S,2S)
 ⁻V+JK→N
@@ -233,12 +232,15 @@ Then
 ⁻N→N
 ⁻Q→Q
 End
-""→Str7
-If K≠1
-toString(K)→Str7
+2→H
+"𝑖"→Str7
 If M≠1
-Str7+"√("+toString(M)+")"→Str7
-If Z<0
+"√("+toString(M)+")"→Str7
+If K≠1 and M≠1
+toString(K)+Str7→Str7
+If K≠1 and M=1
+toString(K)→Str7
+If Z<0 and (M≠1 or K≠1)
 Str7+"𝑖"→Str7
 If N=0
 Then
@@ -290,13 +292,13 @@ Disp "X="+toString(R)+"+"+toString(T)+"𝑖"
 Disp "X="+toString(R)+"-"+toString(T)+"𝑖"
 End
 End
-If length(Str6) and (fPart(R) or fPart(T))
+If H and (fPart(R) or fPart(T))
 Then
 Disp "EXACT ANSWER"
-If D>0 and length(Str8)
+If D>0 and H=2
 Disp Str8
 Disp Str6
-If D<0
+If D<0 and H=2
 Disp Str8
 End
 Pause
@@ -326,7 +328,7 @@ Goto N
 Lbl L
 ClrHome
 Disp "A=0, SO THERE IS NO X²."
-Disp "NOT A QUADRATIC.",""
+Disp "NOT A QUADRATIC."," "
 If B≠0
 Then
 Disp "IT IS LINEAR, SO X="
@@ -361,19 +363,19 @@ Goto M
 Lbl H
 ClrHome
 Disp "HOW TO USE (1 OF 3)"
-Disp "PICK TYPE THE EQUATION"
-Disp "AND TYPE IT ANY WAY"
-Disp "  X²=8X+48"
-Disp "  2X²+3X=5"
-Disp "  (X-3)(X+2)=0"
-Disp "  X²-9   (MEANS =0)"
+Disp "PICK TYPE THE EQUATION."
+Disp "TYPE THE LEFT SIDE OF =,"
+Disp "THEN THE RIGHT SIDE."
+Disp "FOR X²=8X+48 TYPE"
+Disp "  X²  THEN  8X+48"
+Disp "NO RIGHT SIDE? TYPE 0"
 Disp "SPACES ARE OK."
 Pause
 ClrHome
 Disp "KEYS (2 OF 3)"
 Disp "X   X,T,θ,n KEY"
 Disp "²   x² KEY (OR ^2)"
-Disp "=   2ND MATH THEN 1"
+Disp "=   NOT NEEDED"
 Disp "IF YOU SEE ERR SYNTAX"
 Disp "PICK QUIT, CHECK FOR A"
 Disp "TYPO, AND RUN IT AGAIN."
