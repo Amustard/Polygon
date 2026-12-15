@@ -90,11 +90,11 @@ K-A→C
 0→E
 3→X
 expr(Str2)→F
-If abs(F-(AX²+BX+C))>1ᴇ⁻6max(1,abs(F))
+If abs(F-(AX²+BX+C))>max(1,abs(F))/1ᴇ6
 1→E
 ⁻3.7→X
 expr(Str2)→F
-If abs(F-(AX²+BX+C))>1ᴇ⁻6max(1,abs(F))
+If abs(F-(AX²+BX+C))>max(1,abs(F))/1ᴇ6
 1→E
 If E
 Goto E4
@@ -117,7 +117,7 @@ round(C,0)→C
 If A=0
 Goto L
 B²-4AC→D
-If abs(D)<1ᴇ⁻10max(1,B²)
+If abs(D)<max(1,B²)/1ᴇ10
 0→D
 If D≥0
 Then
